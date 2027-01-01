@@ -138,3 +138,7 @@ To remove the integration, run:
 This stops the services and restores files from before the initial installation.
 It keeps files that have changed since installation and reports their paths.
 Pairing data and Debian packages are retained.
+
+## Automated security checks
+
+CI scans the committed snapshot with checksum-verified, redacted Gitleaks (not Git history). It parses tracked Python and shell code, runs Ruff's four unsafe-execution checks and ShellCheck error-level diagnostics. CodeQL covers ordinary Python source files and blocks high-severity or error-level results; extended or extensionless scripts are covered by the explicit syntax and Ruff checks, not a complete source audit. Synthetic tests run without hardware. The driver source-hash manifest, localized patch metadata and no-autoinstall flag are checked; no driver or firmware is fetched, installed, compiled or loaded. The two pinned Git submodule commits and declared URLs are checked against the lock; submodules are neither checked out nor scanned. There is no resolved Python package dependency graph for this tool; OS and external source dependencies are outside advisory-audit coverage. No device, installer or live system operation is run.
